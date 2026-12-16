@@ -1,61 +1,20 @@
 class Solution {
     public int[] sortedSquares(int[] nums) {
-   
-   int n = nums.length;
-   List<Integer> neg = new ArrayList<>();
-   List<Integer> pos = new ArrayList<>();
+        int  i = 0;
+        int j = nums.length -1;
+        int k = nums.length -1;
+        int[] res = new int[nums.length];
 
-   for(int i = 0 ;i<nums.length;i++){
-    if(nums[i]<0){
-        neg.add(nums[i]);
-    }
-    else{
-        pos.add(nums[i]);
-    }
- }
- if(neg.size()==0){
-    for(int i =0;i<pos.size();i++){
-        pos.set(i,pos.get(i)*pos.get(i));
-    }
-    return pos.stream()
-          .mapToInt(Integer::intValue)
-          .toArray();
- }
- if(pos.size()==0){
-    for(int i =0;i<neg.size();i++){
-        neg.set(i,neg.get(i)*neg.get(i));
-    }
-    Collections.reverse(neg);
-    return neg.stream().mapToInt(Integer::intValue).toArray();
- }
- int i =0,j=0,id = 0;
- int n1=neg.size();
- int n2 = pos.size();
- int[] res = new int[n1+n2];
- for( i =0;i<n1;i++){
-    neg.set(i,neg.get(i)*neg.get(i));
- }
-    Collections.reverse(neg);
-    for(j= 0;j<n2;j++){
-        pos.set(j,pos.get(j)*pos.get(j));
-    }
-    i=0;
-    j=0;
-    while(i<n1&&j<n2){
-        if(neg.get(i)<=pos.get(j)){
-            res[id++]=neg.get(i++);
+        while(i<=j){
+            if(Math.abs(nums[i]) > Math.abs(nums[j])){
+                res[k] = nums[i]*nums[i];
+                i= i+1;
+            } else{
+                res[k] = nums[j]*nums[j];
+                j=j-1;
+            }
+            k=k-1;
         }
-        else{
-            res[id++]=pos.get(j++);
-        }
+       return res; 
     }
-    while(i<n1){
-        res[id++]= neg.get(i++);
-    }
-     while(j<n2){
-        res[id++]= pos.get(j++);
-    }
-    return res;
-    }
-
-    }
+}
